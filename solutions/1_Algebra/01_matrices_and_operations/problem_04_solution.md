@@ -1,168 +1,68 @@
-Exercise 4. Matrix Multiplication and Noncommutativity
-Given:
+# Exercise 4 — Matrix Multiplication and Noncommutativity
 
-A
-=
-(
-1
-2
-0
-1
-)
-,
-B
-=
-(
-2
-0
-3
-1
-)
-1. Calculate 
-A
-B
+## 1. Problem Statement
 
-A
-B
-=
-(
-1
-2
-0
-1
-)
-(
-2
-0
-3
-1
-)
-=
-(
-1
-(
-2
-)
-+
-2
-(
-3
-)
-1
-(
-0
-)
-+
-2
-(
-1
-)
-0
-(
-2
-)
-+
-1
-(
-3
-)
-0
-(
-0
-)
-+
-1
-(
-1
-)
-)
-A
-B
-=
-(
-8
-2
-3
-1
-)
-2. Calculate 
-B
-A
+Given
+\[
+A=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
+B=\begin{pmatrix}2&0\\3&1\end{pmatrix},
+\]
+compute \(AB\) and \(BA\). Determine whether \(AB=BA\), and explain noncommutativity.
 
-B
-A
-=
-(
-2
-0
-3
-1
-)
-(
-1
-2
-0
-1
-)
-=
-(
-2
-(
-1
-)
-+
-0
-(
-0
-)
-2
-(
-2
-)
-+
-0
-(
-1
-)
-3
-(
-1
-)
-+
-1
-(
-0
-)
-3
-(
-2
-)
-+
-1
-(
-1
-)
-)
-B
-A
-=
-(
-2
-4
-3
-7
-)
-3. Comparison
+## 2. Theoretical Background
 
-A
-B
-≠
-B
-A
-Explanation: Matrix multiplication is generally not commutative. This means that changing the order of multiplication can produce a different result, even when both products are defined.
+For compatible matrices, an entry of a product is the dot product of a row of the first matrix and a column of the second:
+\[
+(AB)_{ij}=\sum_k a_{ik}b_{kj}.
+\]
+Matrix multiplication is associative, but in general it is not commutative: reversing the order can change the result. Unlike real-number multiplication, \(AB=BA\) is not guaranteed.
 
-Verification: Comparing the first entries gives 
-8
-≠
-2
-, which proves that the two matrices are different.
+## 3. Detailed Step-by-Step Solution
+
+### Step 1: Calculate \(AB\)
+
+Use rows of \(A\) and columns of \(B\):
+\[
+AB=
+\begin{pmatrix}
+1\cdot2+2\cdot3&1\cdot0+2\cdot1\\
+0\cdot2+1\cdot3&0\cdot0+1\cdot1
+\end{pmatrix}
+=
+\begin{pmatrix}8&2\\3&1\end{pmatrix}.
+\]
+
+### Step 2: Calculate \(BA\)
+
+Reverse the order and compute again:
+\[
+BA=
+\begin{pmatrix}
+2\cdot1+0\cdot0&2\cdot2+0\cdot1\\
+3\cdot1+1\cdot0&3\cdot2+1\cdot1
+\end{pmatrix}
+=
+\begin{pmatrix}2&4\\3&7\end{pmatrix}.
+\]
+
+### Step 3: Compare the products
+
+The upper-left entries already differ: \(8\ne2\). Hence the matrices are not equal.
+
+## 4. Verification and Consistency Checks
+
+Check each product by row-column multiplication. For example, the first row of \(A\) dotted with the first column of \(B\) is \(1(2)+2(3)=8\), while the first row of \(B\) dotted with the first column of \(A\) is \(2(1)+0(0)=2\). The different results confirm that changing the order changes the product.
+
+Both products are \(2\times2\), so the comparison is dimensionally valid.
+
+## 5. Final Answer
+
+\[
+\boxed{AB=\begin{pmatrix}8&2\\3&1\end{pmatrix}},\qquad
+\boxed{BA=\begin{pmatrix}2&4\\3&7\end{pmatrix}}
+\]
+\[
+\boxed{AB\ne BA.}
+\]
+
+This example demonstrates noncommutativity: matrix multiplication depends on the order of the factors.
