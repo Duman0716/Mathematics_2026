@@ -1,180 +1,47 @@
-# Exercise 6 – Parameter and Invertibility
+# Exercise 6 — A Parameter and Invertibility
 
 ## 1. Problem Statement
 
-Consider the parameter-dependent matrix
+For
+$$
+A(t)=\begin{pmatrix}t&1\\2&t\end{pmatrix},
+$$
+find all values of $t$ for which $A(t)$ is not invertible. Explain the connection with the determinant.
 
-\[
-A(t)=
-\begin{pmatrix}
-t&1\\
-2&t
-\end{pmatrix}.
-\]
+## 2. Method and Key Formula
 
-Find all values of \(t\) for which the matrix is not invertible.
-
-Explain the relationship between these values and the determinant being zero.
-
-## 2. Theoretical Background
-
-A square matrix is invertible if and only if its determinant is nonzero.
-
-\[
-A\text{ is invertible}
-\iff
-\det(A)\neq0.
-\]
-
-Therefore,
-
-\[
-A\text{ is not invertible}
-\iff
-\det(A)=0.
-\]
-
-For a 2×2 matrix,
-
-\[
-\begin{pmatrix}
-a&b\\
-c&d
-\end{pmatrix},
-\]
-
-the determinant is
-
-\[
-\det(A)=ad-bc.
-\]
-
-For a matrix containing a parameter, this formula produces an algebraic equation whose solutions identify the values for which the matrix is singular.
+A square matrix is invertible exactly when its determinant is nonzero. For a $2\times2$ matrix,
+$$
+\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc.
+$$
+Thus, find the determinant as a function of $t$, then solve $\det A(t)=0$.
 
 ## 3. Detailed Step-by-Step Solution
 
-**Step 1: Identify the matrix entries.**
-
-\[
-A(t)=
-\begin{pmatrix}
-t&1\\
-2&t
-\end{pmatrix}.
-\]
-
-Thus,
-
-\[
-a=t,\quad b=1,\quad c=2,\quad d=t.
-\]
-
-**Step 2: Calculate the determinant.**
-
-Using the 2×2 determinant formula,
-
-\[
-\det(A(t))=ad-bc.
-\]
-
-Substitute:
-
-\[
-\det(A(t))=(t)(t)-(1)(2).
-\]
-
-Therefore,
-
-\[
-\det(A(t))=t^2-2.
-\]
-
-**Step 3: Apply the non-invertibility condition.**
-
+Calculate the determinant:
+$$
+\begin{aligned}
+\det A(t)=t\cdot t-1\cdot2\\
+&=t^2-2.
+\end{aligned}
+$$
 The matrix is not invertible when
-
-\[
-\det(A(t))=0.
-\]
-
-Consequently,
-
-\[
-t^2-2=0.
-\]
-
-Add 2 to both sides:
-
-\[
-t^2=2.
-\]
-
-Take the square root of both sides:
-
-\[
+$t^2-2=0.$
+Solving,
+$$
+t^2=2
+\quad\Longrightarrow\quad
 t=\pm\sqrt{2}.
-\]
-
-Therefore, the matrix is not invertible for
-
-\[
-\boxed{t=\sqrt{2}\quad\text{or}\quad t=-\sqrt{2}}.
-\]
-
-**Step 4: Determine the invertible cases.**
-
-For every other real value of \(t\),
-
-\[
-t^2-2\neq0.
-\]
-
-Thus, the matrix is invertible whenever
-
-\[
-t\neq\pm\sqrt{2}.
-\]
+$$
+For all other real values of $t$, $t^2-2\neq0$, so the matrix is invertible.
 
 ## 4. Verification and Consistency Checks
 
-Substitute the two critical values into the determinant.
-
-For \(t=\sqrt{2}\),
-
-\[
-\det(A(\sqrt{2}))=(\sqrt{2})^2-2
-\]
-
-\[
-=2-2=0.
-\]
-
-For \(t=-\sqrt{2}\),
-
-\[
-\det(A(-\sqrt{2}))=(-\sqrt{2})^2-2
-\]
-
-\[
-=2-2=0.
-\]
-
-Both values satisfy the non-invertibility condition.
-
-The determinant can also be written as
-
-\[
-t^2-2=(t-\sqrt{2})(t+\sqrt{2}),
-\]
-
-which confirms that these are the only two real roots.
+Substituting either exceptional value gives
+$(\pm\sqrt2)^2-2=2-2=0.$
+Hence both values make the determinant zero, as required.
 
 ## 5. Final Answer
 
-The matrix is not invertible exactly when
-
-\[
-\boxed{t\in\{-\sqrt{2},\sqrt{2}\}}.
-\]
-
-For all other real values of \(t\), the determinant is nonzero and the matrix is invertible.
+$\boxed{t=\sqrt2\ \text{or}\ t=-\sqrt2}$
+These are exactly the values for which $A(t)$ is not invertible.
