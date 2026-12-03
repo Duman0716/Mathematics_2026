@@ -6,100 +6,86 @@ Let
 \[
 A=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
 \]
-Compute \(A^2,A^3,A^4\), formulate a conjecture for \(A^n\), and prove the formula by assuming it holds for \(n\), multiplying by \(A\), and deriving the expression for \(n+1\).
+Compute \(A^2,A^3,A^4\), conjecture a formula for \(A^n\), and justify it by induction.
 
-## 2. Theoretical Background
+## 2. Theoretical Background and Concepts
 
-A matrix power is repeated multiplication: \(A^{n+1}=A^nA\). A pattern observed in the first few powers can suggest a general formula, but checking finitely many cases does not prove it for every positive integer. Mathematical induction supplies a proof:
-1. verify the base case;
-2. assume the statement for an arbitrary \(n\);
-3. use that assumption to prove the statement for \(n+1\).
+A matrix power is repeated multiplication. Mathematical induction proves a general formula by establishing a base case and showing that if it holds for \(n\), then it also holds for \(n+1\).
 
 ## 3. Detailed Step-by-Step Solution
 
-### Step 1: Compute \(A^2\)
-
 \[
-A^2=
+A^2=AA=
 \begin{pmatrix}1&1\\0&1\end{pmatrix}
 \begin{pmatrix}1&1\\0&1\end{pmatrix}
-=
-\begin{pmatrix}1&2\\0&1\end{pmatrix}.
+=\begin{pmatrix}
+1\cdot1+1\cdot0&1\cdot1+1\cdot1\\
+0\cdot1+1\cdot0&0\cdot1+1\cdot1
+\end{pmatrix}
+=\begin{pmatrix}1&2\\0&1\end{pmatrix}.
 \]
-
-### Step 2: Compute \(A^3=A^2A\)
-
+The upper-right entry is \(1\cdot1+1\cdot1=2\). Multiplying once more,
 \[
-A^3=
+A^3=A^2A=
 \begin{pmatrix}1&2\\0&1\end{pmatrix}
 \begin{pmatrix}1&1\\0&1\end{pmatrix}
-=
-\begin{pmatrix}1&3\\0&1\end{pmatrix}.
+=\begin{pmatrix}
+1\cdot1+2\cdot0&1\cdot1+2\cdot1\\
+0\cdot1+1\cdot0&0\cdot1+1\cdot1
+\end{pmatrix}
+=\begin{pmatrix}1&3\\0&1\end{pmatrix}.
 \]
-
-### Step 3: Compute \(A^4=A^3A\)
-
+Its upper-right entry is \(1\cdot1+2\cdot1=3\). Similarly,
 \[
-A^4=
+A^4=A^3A=
 \begin{pmatrix}1&3\\0&1\end{pmatrix}
 \begin{pmatrix}1&1\\0&1\end{pmatrix}
-=
-\begin{pmatrix}1&4\\0&1\end{pmatrix}.
+=\begin{pmatrix}
+1\cdot1+3\cdot0&1\cdot1+3\cdot1\\
+0\cdot1+1\cdot0&0\cdot1+1\cdot1
+\end{pmatrix}
+=\begin{pmatrix}1&4\\0&1\end{pmatrix}.
 \]
-
-The upper-right entry increases by one each time, while the diagonal entries remain 1 and the lower-left entry remains 0. This suggests
+Its upper-right entry is \(1\cdot1+3\cdot1=4.
+\]
+The upper-right entry equals the exponent, suggesting
 \[
-A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}.
+\boxed{A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}}
+\quad\text{for integers }n\geq1.
 \]
 
-### Step 4: Prove the formula by induction
+### Inductive verification
 
 **Base case:** For \(n=1\),
 \[
-A^1=A=\begin{pmatrix}1&1\\0&1\end{pmatrix}
-=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+A^1=\begin{pmatrix}1&1\\0&1\end{pmatrix},
 \]
 so the formula holds.
 
-**Inductive hypothesis:** Assume for some positive integer \(n\) that
+**Inductive step:** Assume
 \[
 A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}.
 \]
-
-**Inductive step:** Multiply this assumed expression by \(A\):
+Multiplying by \(A\) and calculating each entry by the row-by-column rule,
 \[
-A^{n+1}=A^nA
-=\begin{pmatrix}1&n\\0&1\end{pmatrix}
-\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\begin{aligned}
+A^{n+1}&=A^nA\\
+&=\begin{pmatrix}1&n\\0&1\end{pmatrix}
+\begin{pmatrix}1&1\\0&1\end{pmatrix}\\
+&=\begin{pmatrix}
+1\cdot1+n\cdot0&1\cdot1+n\cdot1\\
+0\cdot1+1\cdot0&0\cdot1+1\cdot1
+\end{pmatrix}\\
+&=\begin{pmatrix}1&n+1\\0&1\end{pmatrix}.
 \]
-Calculate each entry:
-\[
-A^{n+1}
-=\begin{pmatrix}
-1(1)+n(0)&1(1)+n(1)\\
-0(1)+1(0)&0(1)+1(1)
-\end{pmatrix}
-=\begin{pmatrix}1&n+1\\0&1\end{pmatrix}.
-\]
-This is exactly the proposed formula with \(n\) replaced by \(n+1\). Therefore the statement holds for \(n+1\). By mathematical induction, it holds for every positive integer \(n\).
+This is exactly the proposed formula with \(n+1\) in place of \(n\).
 
 ## 4. Verification and Consistency Checks
 
-The formula gives:
-- \(n=2:\ \begin{pmatrix}1&2\\0&1\end{pmatrix}=A^2\);
-- \(n=3:\ \begin{pmatrix}1&3\\0&1\end{pmatrix}=A^3\);
-- \(n=4:\ \begin{pmatrix}1&4\\0&1\end{pmatrix}=A^4\).
+The formula reproduces the directly calculated powers for \(n=2,3,4\). The inductive step proves that it continues to hold for every integer \(n\geq1\), not merely for the first few examples.
 
-These agree with the direct calculations. The induction step proves that no later positive integer case is left unchecked.
-
-## 5. Final Answer
+## Final Answer
 
 \[
-\boxed{A^2=\begin{pmatrix}1&2\\0&1\end{pmatrix},\quad
-A^3=\begin{pmatrix}1&3\\0&1\end{pmatrix},\quad
-A^4=\begin{pmatrix}1&4\\0&1\end{pmatrix}}
-\]
-and, for every positive integer \(n\),
-\[
-\boxed{A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}.}
+\boxed{A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}\quad(n\geq1)}.
 \]
