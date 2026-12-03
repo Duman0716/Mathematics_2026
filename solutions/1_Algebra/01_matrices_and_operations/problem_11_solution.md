@@ -1,207 +1,92 @@
-Exercise 11. When Do Matrices Commute?
-Given:
+# Exercise 11 — When Do Matrices Commute?
 
-A
-=
-(
-1
-1
-0
-1
-)
-,
-B
-=
-(
-a
-b
-c
-d
-)
-We want to find the conditions under which:
+## 1. Problem Statement
 
-A
-B
-=
-B
-A
-1. Calculate 
-A
-B
+Given
+\[
+A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+B=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+\]
+find the conditions on \(a,b,c,d\) for which \(AB=BA\), and describe all matrices \(B\) satisfying those conditions.
 
-A
-B
-=
-(
-1
-1
-0
-1
-)
-(
-a
-b
-c
-d
-)
-A
-B
-=
-(
-a
-+
-c
-b
-+
-d
-c
-d
-)
-2. Calculate 
-B
-A
+## 2. Theoretical Background
 
-B
-A
-=
-(
-a
-b
-c
-d
-)
-(
-1
-1
-0
-1
-)
-B
-A
-=
-(
-a
-a
-+
-b
-c
-c
-+
-d
-)
-3. Set the matrices equal
+Two square matrices commute when their products in the two possible orders are equal:
+\[
+AB=BA.
+\]
+Equality of matrices means equality of corresponding entries. Therefore, the condition \(AB=BA\) produces a system of algebraic equations in the unknown entries of \(B\). Solving that system characterizes every matrix that commutes with the given \(A\).
 
-(
-a
-+
-c
-b
-+
-d
-c
-d
-)
-=
-(
-a
-a
-+
-b
-c
-c
-+
-d
-)
-Comparing corresponding entries gives:
+## 3. Detailed Step-by-Step Solution
 
-a
-+
-c
-=
-a
-b
-+
-d
-=
-a
-+
-b
-c
-=
-c
-d
-=
-c
-+
-d
-From the first equation:
+### Step 1: Calculate \(AB\)
 
-c
+\[
+AB=
+\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\begin{pmatrix}a&b\\c&d\end{pmatrix}
 =
-0
-From the second equation:
+\begin{pmatrix}
+a+c&b+d\\
+c&d
+\end{pmatrix}.
+\]
 
-d
-=
-a
-The fourth equation also gives 
-c
-=
-0
-, so there are no additional conditions.
+### Step 2: Calculate \(BA\)
 
-Final result:
-
-B
+\[
+BA=
+\begin{pmatrix}a&b\\c&d\end{pmatrix}
+\begin{pmatrix}1&1\\0&1\end{pmatrix}
 =
-(
-a
-b
-0
-a
-)
-where 
-a
- and 
-b
- are arbitrary real numbers.
+\begin{pmatrix}
+a&a+b\\
+c&c+d
+\end{pmatrix}.
+\]
 
-Explanation: Although matrix multiplication is generally noncommutative, certain matrices commute. In this example, all matrices of the displayed form commute with 
-A
-.
+### Step 3: Equate corresponding entries
 
-Verification:
+The equality \(AB=BA\) requires
+\[
+\begin{pmatrix}a+c&b+d\\c&d\end{pmatrix}
+=
+\begin{pmatrix}a&a+b\\c&c+d\end{pmatrix}.
+\]
+Thus,
+\[
+a+c=a,\qquad b+d=a+b,\qquad c=c,\qquad d=c+d.
+\]
+The first equation gives \(c=0\). The second gives \(d=a\). The fourth again gives \(c=0\), so it adds no new condition. There is no restriction on \(b\).
 
-Substituting 
-c
-=
-0
- and 
-d
-=
-a
-:
+### Step 4: Describe the general form
 
-A
-B
-=
-(
-a
-b
-+
-a
-0
-a
-)
-B
-A
-=
-(
-a
-a
-+
-b
-0
-a
-)
-Both matrices are equal.
+Substitute \(c=0\) and \(d=a\) into \(B\):
+\[
+B=\begin{pmatrix}a&b\\0&a\end{pmatrix}.
+\]
+The parameters \(a\) and \(b\) may be any scalars (over the real numbers, any real values).
+
+## 4. Verification and Consistency Checks
+
+Substitute the proposed form into both products:
+\[
+A\begin{pmatrix}a&b\\0&a\end{pmatrix}
+=\begin{pmatrix}a&a+b\\0&a\end{pmatrix},
+\]
+and
+\[
+\begin{pmatrix}a&b\\0&a\end{pmatrix}A
+=\begin{pmatrix}a&a+b\\0&a\end{pmatrix}.
+\]
+The products are identical for every \(a,b\), proving that the conditions are both necessary and sufficient.
+
+## 5. Final Answer
+
+\[
+\boxed{c=0,\qquad d=a,\qquad b\text{ is unrestricted}.}
+\]
+Equivalently, all matrices commuting with \(A\) are
+\[
+\boxed{B=\begin{pmatrix}a&b\\0&a\end{pmatrix},\quad a,b\in\mathbb R.}
+\]
