@@ -1,157 +1,79 @@
-Exercise 9. Composing Transformations
-Given:
+# Exercise 9 — Composing Transformations
 
-S
-=
-(
-2
-0
-0
-1
-)
-,
-R
-=
-(
-0
-−
-1
-1
-0
-)
-and:
+## 1. Problem Statement
 
-x
-=
-(
-1
-2
-)
-1. Calculate 
-R
-S
-x
+Let
+\[
+S=\begin{pmatrix}2&0\\0&1\end{pmatrix},\qquad
+R=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+x=\begin{pmatrix}1\\2\end{pmatrix}.
+\]
+Compute \(RSx\) and \(SRx\). Compare the results and explain geometrically why the order matters.
 
-First apply the scaling transformation:
+## 2. Theoretical Background
 
-S
-x
-=
-(
-2
-0
-0
-1
-)
-(
-1
-2
-)
-=
-(
-2
-2
-)
-Then apply the rotation:
+A matrix represents a linear transformation of vectors. The matrix \(S\) doubles the horizontal coordinate while leaving the vertical coordinate unchanged. The matrix \(R\) maps \((u,v)^T\) to \((-v,u)^T\), which is a \(90^\circ\) counterclockwise rotation.
 
-R
-S
-x
-=
-(
-0
-−
-1
-1
-0
-)
-(
-2
-2
-)
-R
-S
-x
-=
-(
-−
-2
-2
-)
-2. Calculate 
-S
-R
-x
+In a product \(RSx\), the rightmost transformation acts first: apply \(S\), then \(R\). In \(SRx\), apply \(R\) first, then \(S\). The order of composition therefore matters whenever the transformations do not commute.
 
-First apply the rotation:
+## 3. Detailed Step-by-Step Solution
 
-R
-x
-=
-(
-0
-−
-1
-1
-0
-)
-(
-1
-2
-)
-=
-(
-−
-2
-1
-)
-Then apply the scaling:
+### Step 1: Calculate \(Sx\)
 
-S
-R
-x
-=
-(
-2
-0
-0
-1
-)
-(
-−
-2
-1
-)
-S
-R
-x
-=
-(
-−
-4
-1
-)
-3. Comparison
+\[
+Sx=\begin{pmatrix}2&0\\0&1\end{pmatrix}
+\begin{pmatrix}1\\2\end{pmatrix}
+=\begin{pmatrix}2\\2\end{pmatrix}.
+\]
 
-R
-S
-x
-=
-(
-−
-2
-2
-)
-≠
-(
-−
-4
-1
-)
-=
-S
-R
-x
-Explanation: The order of transformations matters because scaling and rotation generally do not commute.
+### Step 2: Calculate \(RSx\)
 
-Scaling first and rotating afterward produces a different result from rotating first and scaling afterward.
+Now rotate the result:
+\[
+RSx=R\begin{pmatrix}2\\2\end{pmatrix}
+=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\begin{pmatrix}2\\2\end{pmatrix}
+=\begin{pmatrix}-2\\2\end{pmatrix}.
+\]
+
+### Step 3: Calculate \(Rx\)
+
+Apply the rotation first:
+\[
+Rx=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\begin{pmatrix}1\\2\end{pmatrix}
+=\begin{pmatrix}-2\\1\end{pmatrix}.
+\]
+
+### Step 4: Calculate \(SRx\)
+
+Now stretch the horizontal coordinate:
+\[
+SRx=\begin{pmatrix}2&0\\0&1\end{pmatrix}
+\begin{pmatrix}-2\\1\end{pmatrix}
+=\begin{pmatrix}-4\\1\end{pmatrix}.
+\]
+
+## 4. Verification and Consistency Checks
+
+The two outputs are different:
+\[
+RSx=\begin{pmatrix}-2\\2\end{pmatrix},\qquad
+SRx=\begin{pmatrix}-4\\1\end{pmatrix}.
+\]
+This can also be checked by multiplying the transformation matrices:
+\[
+RS=\begin{pmatrix}0&-1\\2&0\end{pmatrix},\qquad
+SR=\begin{pmatrix}0&-2\\1&0\end{pmatrix}.
+\]
+Then \((RS)x=(-2,2)^T\) and \((SR)x=(-4,1)^T\), confirming the sequential calculations.
+
+Geometrically, stretching first changes \((1,2)\) to \((2,2)\), then rotating gives \((-2,2)\). Rotating first gives \((-2,1)\), and stretching its horizontal coordinate gives \((-4,1)\). The horizontal stretch acts along a fixed coordinate axis, so rotating before versus after stretching produces different outcomes.
+
+## 5. Final Answer
+
+\[
+\boxed{RSx=\begin{pmatrix}-2\\2\end{pmatrix}},\qquad
+\boxed{SRx=\begin{pmatrix}-4\\1\end{pmatrix}}.
+\]
+The results differ because matrix composition is order-dependent for these transformations.
