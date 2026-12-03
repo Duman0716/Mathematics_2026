@@ -1,189 +1,225 @@
-Exercise 5. Row Operations
-Given:
+# Exercise 5 – Row Operations
 
-A
-=
-(
-1
-2
-3
-2
-1
-0
-−
-1
-4
-2
-)
-We use row operations to simplify the matrix.
+## 1. Problem Statement
 
-1. First operation
+Given
 
-R
-2
-←
-R
-2
-−
-2
-R
-1
-R
-2
-=
-(
-2
-,
-1
-,
-0
-)
-−
-2
-(
-1
-,
-2
-,
-3
-)
-R
-2
-=
-(
-0
-,
-−
-3
-,
-−
-6
-)
-2. Second operation
+\[
+A=
+\begin{pmatrix}
+1&2&3\\
+2&1&0\\
+-1&4&2
+\end{pmatrix},
+\]
 
-R
-3
-←
-R
-3
-+
-R
-1
-R
-3
-=
-(
-−
-1
-,
-4
-,
-2
-)
-+
-(
-1
-,
-2
-,
-3
-)
-R
-3
-=
-(
-0
-,
-6
-,
-5
-)
-The resulting matrix is:
+calculate its determinant by simplifying the matrix using elementary row operations.
 
-A
-′
-=
-(
-1
-2
-3
-0
-−
-3
-−
-6
-0
-6
-5
-)
-3. Determine the determinant
+At every step, indicate whether the determinant changes and explain why.
 
-Both operations involved adding a multiple of one row to another row.
+## 2. Theoretical Background
 
-These operations do not change the determinant.
+There are three elementary row operations and their effects on determinants are different.
 
-Therefore:
+**Operation 1: Interchanging two rows**
 
-det
-⁡
-(
-A
-)
-=
-det
-⁡
-(
-A
-′
-)
-Expanding along the first column:
+\[
+R_i\leftrightarrow R_j
+\]
 
-det
-⁡
-(
-A
-′
-)
-=
-∣
-−
-3
-−
-6
-6
-5
-∣
-=
-(
-−
-3
-)
-(
-5
-)
-−
-(
-−
-6
-)
-(
-6
-)
-=
-−
-15
-+
-36
-det
-⁡
-(
-A
-)
-=
-21
-Explanation: The three elementary row operations affect determinants differently:
+This changes the sign of the determinant:
 
-Swapping two rows changes the sign.
-Multiplying a row by a scalar multiplies the determinant by that scalar.
-Adding a multiple of one row to another does not change the determinant.
-In this exercise, only the third type of operation was used.
+\[
+\det(B)=-\det(A).
+\]
+
+**Operation 2: Multiplying a row by a scalar \(c\)**
+
+\[
+R_i\leftarrow cR_i
+\]
+
+This multiplies the determinant by \(c\):
+
+\[
+\det(B)=c\det(A).
+\]
+
+**Operation 3: Adding a multiple of one row to another**
+
+\[
+R_i\leftarrow R_i+cR_j
+\]
+
+This operation does not change the determinant:
+
+\[
+\det(B)=\det(A).
+\]
+
+The third operation is particularly useful because it creates zeros without changing the determinant.
+
+## 3. Detailed Step-by-Step Solution
+
+**Step 1: Write the original matrix.**
+
+\[
+A=
+\begin{pmatrix}
+1&2&3\\
+2&1&0\\
+-1&4&2
+\end{pmatrix}.
+\]
+
+We want to create zeros below the first diagonal entry.
+
+**Step 2: Eliminate the first entry of the second row.**
+
+Perform
+
+\[
+R_2\leftarrow R_2-2R_1.
+\]
+
+Calculate the new second row:
+
+\[
+(2,1,0)-2(1,2,3)
+\]
+
+\[
+=(2,1,0)-(2,4,6)
+\]
+
+\[
+=(0,-3,-6).
+\]
+
+The matrix becomes
+
+\[
+\begin{pmatrix}
+1&2&3\\
+0&-3&-6\\
+-1&4&2
+\end{pmatrix}.
+\]
+
+This operation adds a multiple of one row to another. Therefore, the determinant does not change.
+
+**Step 3: Eliminate the first entry of the third row.**
+
+Perform
+
+\[
+R_3\leftarrow R_3+R_1.
+\]
+
+Calculate:
+
+\[
+(-1,4,2)+(1,2,3)
+\]
+
+\[
+=(0,6,5).
+\]
+
+The new matrix is
+
+\[
+U=
+\begin{pmatrix}
+1&2&3\\
+0&-3&-6\\
+0&6&5
+\end{pmatrix}.
+\]
+
+Again, the determinant remains unchanged.
+
+Thus,
+
+\[
+\det(A)=\det(U).
+\]
+
+**Step 4: Calculate the determinant of the resulting matrix.**
+
+Expand along the first column, which contains two zeros:
+
+\[
+\det(U)=
+1\begin{vmatrix}
+-3&-6\\
+6&5
+\end{vmatrix}.
+\]
+
+Using the 2×2 determinant formula,
+
+\[
+\det(U)=(-3)(5)-(-6)(6).
+\]
+
+Calculate:
+
+\[
+\det(U)=-15-(-36).
+\]
+
+\[
+\det(U)=-15+36=21.
+\]
+
+Therefore,
+
+\[
+\boxed{\det(A)=21}.
+\]
+
+## 4. Verification and Consistency Checks
+
+We can verify the answer using cofactor expansion directly on the original matrix:
+
+\[
+\det(A)=
+1\begin{vmatrix}1&0\\4&2\end{vmatrix}
+-2\begin{vmatrix}2&0\\-1&2\end{vmatrix}
++3\begin{vmatrix}2&1\\-1&4\end{vmatrix}.
+\]
+
+Calculate each minor:
+
+\[
+\begin{vmatrix}1&0\\4&2\end{vmatrix}=2,
+\]
+
+\[
+\begin{vmatrix}2&0\\-1&2\end{vmatrix}=4,
+\]
+
+\[
+\begin{vmatrix}2&1\\-1&4\end{vmatrix}=8+1=9.
+\]
+
+Substitute:
+
+\[
+\det(A)=2-2(4)+3(9).
+\]
+
+\[
+\det(A)=2-8+27=21.
+\]
+
+Both calculations agree.
+
+## 5. Final Answer
+
+\[
+\boxed{\det(A)=21}
+\]
+
+Both row operations used were of the form \(R_i\leftarrow R_i+cR_j\), so neither changed the determinant.
