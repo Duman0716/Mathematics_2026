@@ -1,240 +1,85 @@
-Exercise 14. Rotation Matrices
-Given the rotation matrix:
+# Exercise 14 — Rotation Matrices
 
-R
-(
-θ
-)
-=
-(
-cos
-⁡
-θ
-−
-sin
-⁡
-θ
-sin
-⁡
-θ
-cos
-⁡
-θ
-)
-We want to prove:
+## 1. Problem Statement
 
-R
-(
-α
-)
-R
-(
-β
-)
-=
-R
-(
-α
-+
-β
-)
-1. Multiply the matrices
+The rotation matrix through angle \(\theta\) is
+\[
+R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta\end{pmatrix}.
+\]
+Compute \(R(\alpha)R(\beta)\) and use the sine and cosine angle-sum formulas to show that
+\(R(\alpha)R(\beta)=R(\alpha+\beta)\). Explain the result geometrically.
 
-R
-(
-α
-)
-R
-(
-β
-)
-=
-(
-cos
-⁡
-α
-−
-sin
-⁡
-α
-sin
-⁡
-α
-cos
-⁡
-α
-)
-(
-cos
-⁡
-β
-−
-sin
-⁡
-β
-sin
-⁡
-β
-cos
-⁡
-β
-)
-Multiplying the entries:
+## 2. Theoretical Background
 
-=
-(
-cos
-⁡
-α
-cos
-⁡
-β
-−
-sin
-⁡
-α
-sin
-⁡
-β
-−
-cos
-⁡
-α
-sin
-⁡
-β
-−
-sin
-⁡
-α
-cos
-⁡
-β
-sin
-⁡
-α
-cos
-⁡
-β
-+
-cos
-⁡
-α
-sin
-⁡
-β
-−
-sin
-⁡
-α
-sin
-⁡
-β
-+
-cos
-⁡
-α
-cos
-⁡
-β
-)
-2. Apply the angle-sum formulas
+A counterclockwise rotation through angle \(\theta\) maps a vector in the plane to its rotated position without changing its length. The angle-sum identities are
+\[
+\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta,
+\]
+\[
+\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta.
+\]
+Composing a rotation by \(\beta\) and then one by \(\alpha\) produces a total rotation by \(\alpha+\beta\). Matrix multiplication represents this composition, with the rightmost matrix acting first.
 
-Recall:
+## 3. Detailed Step-by-Step Solution
 
-cos
-⁡
-(
-α
-+
-β
-)
-=
-cos
-⁡
-α
-cos
-⁡
-β
-−
-sin
-⁡
-α
-sin
-⁡
-β
-sin
-⁡
-(
-α
-+
-β
-)
-=
-sin
-⁡
-α
-cos
-⁡
-β
-+
-cos
-⁡
-α
-sin
-⁡
-β
-Substituting these identities gives:
+### Step 1: Write the two matrices
 
-=
-(
-cos
-⁡
-(
-α
-+
-β
-)
-−
-sin
-⁡
-(
-α
-+
-β
-)
-sin
-⁡
-(
-α
-+
-β
-)
-cos
-⁡
-(
-α
-+
-β
-)
-)
-Therefore:
+\[
+R(\alpha)=\begin{pmatrix}\cos\alpha&-\sin\alpha\\
+\sin\alpha&\cos\alpha\end{pmatrix},\quad
+R(\beta)=\begin{pmatrix}\cos\beta&-\sin\beta\\
+\sin\beta&\cos\beta\end{pmatrix}.
+\]
 
-R
-(
-α
-)
-R
-(
-β
-)
-=
-R
-(
-α
-+
-β
-)
-Explanation: Performing two counterclockwise rotations successively is equivalent to performing one rotation through the sum of their angles.
+### Step 2: Multiply the matrices
 
-The result is consistent with the geometric interpretation of rotations.
+Using row-column multiplication,
+\[
+R(\alpha)R(\beta)=
+\begin{pmatrix}
+\cos\alpha\cos\beta-\sin\alpha\sin\beta&
+-\cos\alpha\sin\beta-\sin\alpha\cos\beta\\
+\sin\alpha\cos\beta+\cos\alpha\sin\beta&
+-\sin\alpha\sin\beta+\cos\alpha\cos\beta
+\end{pmatrix}.
+\]
+
+### Step 3: Apply the angle-sum identities
+
+The upper-left and lower-right entries both equal
+\[
+\cos\alpha\cos\beta-\sin\alpha\sin\beta
+=\cos(\alpha+\beta).
+\]
+The lower-left entry equals
+\[
+\sin\alpha\cos\beta+\cos\alpha\sin\beta
+=\sin(\alpha+\beta).
+\]
+The upper-right entry is the negative of that sine expression:
+\[
+-\cos\alpha\sin\beta-\sin\alpha\cos\beta
+=-\sin(\alpha+\beta).
+\]
+
+Therefore,
+\[
+R(\alpha)R(\beta)=
+\begin{pmatrix}
+\cos(\alpha+\beta)&-\sin(\alpha+\beta)\\
+\sin(\alpha+\beta)&\cos(\alpha+\beta)
+\end{pmatrix}
+=R(\alpha+\beta).
+\]
+
+## 4. Verification and Consistency Checks
+
+The result has exactly the standard form of a rotation matrix, with angle \(\alpha+\beta\). As a consistency check, set \(\beta=0\). Since \(R(0)=I\), the formula gives \(R(\alpha)I=R(\alpha)\), as required. Also, rotations preserve lengths; the product is again a rotation matrix and therefore preserves lengths.
+
+## 5. Final Answer
+
+\[
+\boxed{R(\alpha)R(\beta)=R(\alpha+\beta).}
+\]
+Geometrically, applying two counterclockwise rotations successively adds their angles. The matrix product expresses this composition, and the rightmost rotation is applied first.
