@@ -14,11 +14,16 @@ $$
 
 perform the following row operations in order:
 
-1. \(R_2\leftarrow R_2-2R_1\)
-2. \(R_3\leftarrow R_3+R_1\)
-3. Interchange \(R_2\) and \(R_3\).
+1. $R_2\leftarrow R_2-2R_1$
+2. $R_3\leftarrow R_3+R_1$
+3. Interchange $R_2$ and $R_3$.
 
-Show the matrix after each operation, identify the inverse operation for each step, and give the complete sequence of inverse operations needed to recover the original matrix.
+For each operation:
+
+- Show the resulting matrix.
+- State the inverse row operation.
+
+Finally, give the complete sequence of inverse operations, in the correct order, that recovers the original matrix.
 
 ## 2. Theoretical Background and Concepts
 
@@ -31,7 +36,7 @@ To reverse a sequence of row operations, the inverse operations must be applied 
 
 ## 3. Detailed Step-by-Step Solution
 
-### Step 1: \(R_2\leftarrow R_2-2R_1\)
+### Step 1: $R_2\leftarrow R_2-2R_1$
 
 The new second row is
 
@@ -50,9 +55,9 @@ A_1=
 \end{pmatrix}.
 $$
 
-**Inverse operation:** \(R_2\leftarrow R_2+2R_1\).
+**Inverse operation:** $R_2\leftarrow R_2+2R_1$.
 
-### Step 2: \(R_3\leftarrow R_3+R_1\)
+### Step 2: $R_3\leftarrow R_3+R_1$
 
 The new third row is
 
@@ -71,9 +76,9 @@ A_2=
 \end{pmatrix}.
 $$
 
-**Inverse operation:** \(R_3\leftarrow R_3-R_1\).
+**Inverse operation:** $R_3\leftarrow R_3-R_1$.
 
-### Step 3: Interchange \(R_2\) and \(R_3\)
+### Step 3: Interchange $R_2$ and $R_3$
 
 Swapping the second and third rows gives
 
@@ -88,7 +93,7 @@ A_3=
 }.
 $$
 
-**Inverse operation:** Interchange \(R_2\) and \(R_3\) again.
+**Inverse operation:** Interchange $R_2$ and $R_3$ again.
 
 ## 4. Verification and Consistency Checks
 
@@ -112,11 +117,11 @@ Therefore, all three elementary row operations are reversible.
 
 ## 5. Reverse the Full Sequence
 
-Starting from \(A_3\), undo the operations in reverse order:
+Starting from $A_3$, undo the operations in reverse order:
 
-1. First, interchange \(R_2\) and \(R_3\) again.
-2. Then apply \(R_3\leftarrow R_3-R_1\).
-3. Finally, apply \(R_2\leftarrow R_2+2R_1\).
+1. First, interchange $R_2$ and $R_3$ again.
+2. Then apply $R_3\leftarrow R_3-R_1$.
+3. Finally, apply $R_2\leftarrow R_2+2R_1$.
 
 The complete inverse sequence is
 
@@ -126,7 +131,7 @@ R_3\leftarrow R_3-R_1,\qquad
 R_2\leftarrow R_2+2R_1.
 $$
 
-Applying these operations in this order recovers the original matrix \(A\).
+Applying these operations in this order recovers the original matrix $A$.
 
 ## 6. Final Answer
 
@@ -161,10 +166,10 @@ A_3=
 \end{pmatrix}.
 $$
 
-The inverse operations are, respectively,
+The inverse operations are, respectively:
 
-- \(R_2\leftarrow R_2+2R_1\)
-- \(R_3\leftarrow R_3-R_1\)
-- Interchange \(R_2\) and \(R_3\) again.
+- $R_2\leftarrow R_2+2R_1$
+- $R_3\leftarrow R_3-R_1$
+- Interchange $R_2$ and $R_3$ again.
 
 **Conclusion:** Every elementary row operation is reversible. To reverse a sequence of operations, apply the corresponding inverse operations in reverse order.
