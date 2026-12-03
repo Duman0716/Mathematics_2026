@@ -1,176 +1,66 @@
-# Exercise 3 – Swapping Two Rows
+# Exercise 3 — Swapping Two Rows
 
 ## 1. Problem Statement
 
-Given
+For
+$$
+A=\begin{pmatrix}1&2&0\\0&3&1\\2&1&1\end{pmatrix},
+$$
+compute $\det A$. Form $B$ by swapping the first and second rows of $A$. Predict $\det B$ using a determinant property, then verify it by calculation.
 
-\[
-A=
-\begin{pmatrix}
-1&2&0\\
-0&3&1\\
-2&1&1
-\end{pmatrix},
-\]
+## 2. Method and Key Formula
 
-compute \(\det(A)\).
-
-Construct matrix B by swapping the first and second rows of A.
-
-First predict the determinant of B using a determinant property, and then verify the prediction by direct calculation.
-
-## 2. Theoretical Background
-
-An important determinant property states that interchanging two rows of a square matrix changes the sign of its determinant.
-
-If B is obtained from A by swapping two rows, then
-
-\[
-\det(B)=-\det(A).
-\]
-
-This happens because the determinant is an alternating function of the rows. Reversing the order of two rows reverses the orientation of the corresponding transformation.
+Swapping two rows of a matrix changes the sign of its determinant:
+$\det B=-\det A.$
+For a $3\times3$ matrix, we can calculate the determinant by cofactor expansion along a row.
 
 ## 3. Detailed Step-by-Step Solution
 
-**Step 1: Calculate the determinant of A.**
-
-\[
-A=
-\begin{pmatrix}
-1&2&0\\
-0&3&1\\
-2&1&1
-\end{pmatrix}.
-\]
-
-Using cofactor expansion along the first row,
-
-\[
-\det(A)=
-1\begin{vmatrix}3&1\\1&1\end{vmatrix}
--2\begin{vmatrix}0&1\\2&1\end{vmatrix}
-+0\begin{vmatrix}0&3\\2&1\end{vmatrix}.
-\]
-
-Calculate the minors:
-
-\[
-\begin{vmatrix}3&1\\1&1\end{vmatrix}
-=3-1=2,
-\]
-
-\[
-\begin{vmatrix}0&1\\2&1\end{vmatrix}
-=0-2=-2.
-\]
-
-Therefore,
-
-\[
-\det(A)=1(2)-2(-2)+0.
-\]
-
-\[
-\boxed{\det(A)=6}.
-\]
-
-**Step 2: Construct matrix B.**
+Expand $\det A$ along its first row:
+$$
+\begin{aligned}
+\det A\\
+&=1\begin{vmatrix}3&1\\
+1&1\end{vmatrix}
+-2\begin{vmatrix}0&1\\
+2&1\end{vmatrix}
++0\begin{vmatrix}0&3\\
+2&1\end{vmatrix}\\
+&=1(3\cdot1-1\cdot1)-2(0\cdot1-1\cdot2)+0\\
+&=1(2)-2(-2)\\
+&=2+4\\
+&=6.
+\end{aligned}
+$$
 
 Swap the first and second rows:
+$$
+B=\begin{pmatrix}0&3&1\\1&2&0\\2&1&1\end{pmatrix}.
+$$
+The row-swap property predicts
+$\det B=-\det A=-6.$
 
-\[
-B=
-\begin{pmatrix}
-0&3&1\\
-1&2&0\\
-2&1&1
-\end{pmatrix}.
-\]
-
-**Step 3: Predict the determinant of B.**
-
-Because exactly two rows were exchanged,
-
-\[
-\det(B)=-\det(A).
-\]
-
-Using the result from Step 1,
-
-\[
-\det(B)=-6.
-\]
-
-Therefore, our prediction is
-
-\[
-\boxed{\det(B)=-6}.
-\]
-
-**Step 4: Verify the prediction by direct calculation.**
-
-Expand along the first row:
-
-\[
-\det(B)=
-0\begin{vmatrix}2&0\\1&1\end{vmatrix}
--3\begin{vmatrix}1&0\\2&1\end{vmatrix}
-+1\begin{vmatrix}1&2\\2&1\end{vmatrix}.
-\]
-
-Calculate:
-
-\[
-\begin{vmatrix}1&0\\2&1\end{vmatrix}=1,
-\]
-
-\[
-\begin{vmatrix}1&2\\2&1\end{vmatrix}=1-4=-3.
-\]
-
-Therefore,
-
-\[
-\det(B)=0-3(1)+1(-3).
-\]
-
-\[
-\det(B)=-3-3=-6.
-\]
+Verify this by expanding along the first row of $B$:
+$$
+\begin{aligned}
+\det B\\
+&=0\begin{vmatrix}2&0\\
+1&1\end{vmatrix}
+-3\begin{vmatrix}1&0\\
+2&1\end{vmatrix}
++1\begin{vmatrix}1&2\\
+2&1\end{vmatrix}\\
+&=0-3(1\cdot1-0\cdot2)+(1\cdot1-2\cdot2)\\
+&=-3+(1-4)\\
+&=-3-3\\
+&=-6.
+\end{aligned}
+$$
 
 ## 4. Verification and Consistency Checks
 
-The determinant property predicted
-
-\[
-\det(B)=-6.
-\]
-
-Direct calculation also produced
-
-\[
-\det(B)=-6.
-\]
-
-Thus, the property has been verified.
-
-The absolute values remain equal:
-
-\[
-|\det(A)|=|\det(B)|=6.
-\]
-
-Only the sign changes, representing the reversal of orientation.
+The direct calculation gives $\det B=-6$, exactly as predicted by $\det B=-\det A$. The magnitude remains 6 while the sign changes.
 
 ## 5. Final Answer
 
-\[
-\boxed{\det(A)=6}
-\]
-
-\[
-\boxed{\det(B)=-6}
-\]
-
-Swapping two rows changes the sign of the determinant but preserves its absolute value.
+$\boxed{\det A=6,\qquad \det B=-6}$
