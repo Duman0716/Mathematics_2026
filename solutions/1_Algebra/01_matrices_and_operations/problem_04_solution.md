@@ -1,68 +1,34 @@
-# Exercise 4 — Matrix Multiplication and Noncommutativity
+# Exercise 3 — When Can Matrices Be Multiplied?
 
 ## 1. Problem Statement
 
-Given
+The matrix sizes are
 \[
-A=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
-B=\begin{pmatrix}2&0\\3&1\end{pmatrix},
+A_{2\times3},\quad B_{3\times4},\quad C_{4\times2},\quad D_{2\times2}.
 \]
-compute \(AB\) and \(BA\). Determine whether \(AB=BA\), and explain noncommutativity.
+Determine whether each of \(AB, BA, BC, CB, AC, CA, AD, DA\) is defined and give the result size when it is defined.
 
-## 2. Theoretical Background
+## 2. Theoretical Background and Concepts
 
-For compatible matrices, an entry of a product is the dot product of a row of the first matrix and a column of the second:
-\[
-(AB)_{ij}=\sum_k a_{ik}b_{kj}.
-\]
-Matrix multiplication is associative, but in general it is not commutative: reversing the order can change the result. Unlike real-number multiplication, \(AB=BA\) is not guaranteed.
+If \(X\) is \(m\times n\) and \(Y\) is \(p\times q\), the product \(XY\) is defined exactly when \(n=p\), meaning the number of columns of the first factor equals the number of rows of the second. The product then has size \(m\times q\). Order matters.
 
 ## 3. Detailed Step-by-Step Solution
 
-### Step 1: Calculate \(AB\)
-
-Use rows of \(A\) and columns of \(B\):
-\[
-AB=
-\begin{pmatrix}
-1\cdot2+2\cdot3&1\cdot0+2\cdot1\\
-0\cdot2+1\cdot3&0\cdot0+1\cdot1
-\end{pmatrix}
-=
-\begin{pmatrix}8&2\\3&1\end{pmatrix}.
-\]
-
-### Step 2: Calculate \(BA\)
-
-Reverse the order and compute again:
-\[
-BA=
-\begin{pmatrix}
-2\cdot1+0\cdot0&2\cdot2+0\cdot1\\
-3\cdot1+1\cdot0&3\cdot2+1\cdot1
-\end{pmatrix}
-=
-\begin{pmatrix}2&4\\3&7\end{pmatrix}.
-\]
-
-### Step 3: Compare the products
-
-The upper-left entries already differ: \(8\ne2\). Hence the matrices are not equal.
+| Product | Dimension check | Defined? | Result size |
+|---|---|---|---|
+| \(AB\) | \((2\times3)(3\times4)\): inner dimensions \(3=3\) | Yes | \(2\times4\) |
+| \(BA\) | \((3\times4)(2\times3)\): \(4\ne2\) | No | — |
+| \(BC\) | \((3\times4)(4\times2)\): inner dimensions \(4=4\) | Yes | \(3\times2\) |
+| \(CB\) | \((4\times2)(3\times4)\): \(2\ne3\) | No | — |
+| \(AC\) | \((2\times3)(4\times2)\): \(3\ne4\) | No | — |
+| \(CA\) | \((4\times2)(2\times3)\): inner dimensions \(2=2\) | Yes | \(4\times3\) |
+| \(AD\) | \((2\times3)(2\times2)\): \(3\ne2\) | No | — |
+| \(DA\) | \((2\times2)(2\times3)\): inner dimensions \(2=2\) | Yes | \(2\times3\) |
 
 ## 4. Verification and Consistency Checks
 
-Check each product by row-column multiplication. For example, the first row of \(A\) dotted with the first column of \(B\) is \(1(2)+2(3)=8\), while the first row of \(B\) dotted with the first column of \(A\) is \(2(1)+0(0)=2\). The different results confirm that changing the order changes the product.
+For each defined product, the shared inner dimension disappears and the outer dimensions determine the answer size. For example, \(CA\) has outer dimensions 4 and 3, so its result is \(4\times3\). The reverse product \(AC\) is not defined because its inner dimensions do not match.
 
-Both products are \(2\times2\), so the comparison is dimensionally valid.
+## Final Answer
 
-## 5. Final Answer
-
-\[
-\boxed{AB=\begin{pmatrix}8&2\\3&1\end{pmatrix}},\qquad
-\boxed{BA=\begin{pmatrix}2&4\\3&7\end{pmatrix}}
-\]
-\[
-\boxed{AB\ne BA.}
-\]
-
-This example demonstrates noncommutativity: matrix multiplication depends on the order of the factors.
+Defined: \(AB\) (\(2\times4\)), \(BC\) (\(3\times2\)), \(CA\) (\(4\times3\)), and \(DA\) (\(2\times3\)). The other four products are undefined.
