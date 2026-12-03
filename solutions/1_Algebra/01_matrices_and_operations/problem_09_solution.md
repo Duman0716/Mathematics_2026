@@ -8,72 +8,54 @@ S=\begin{pmatrix}2&0\\0&1\end{pmatrix},\qquad
 R=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
 x=\begin{pmatrix}1\\2\end{pmatrix}.
 \]
-Compute \(RSx\) and \(SRx\). Compare the results and explain geometrically why the order matters.
+Compute \(RSx\) and \(SRx\), compare them, and explain geometrically why the order matters.
 
-## 2. Theoretical Background
+## 2. Theoretical Background and Concepts
 
-A matrix represents a linear transformation of vectors. The matrix \(S\) doubles the horizontal coordinate while leaving the vertical coordinate unchanged. The matrix \(R\) maps \((u,v)^T\) to \((-v,u)^T\), which is a \(90^\circ\) counterclockwise rotation.
-
-In a product \(RSx\), the rightmost transformation acts first: apply \(S\), then \(R\). In \(SRx\), apply \(R\) first, then \(S\). The order of composition therefore matters whenever the transformations do not commute.
+Matrix multiplication represents composition of linear transformations. In \(RSx\), the rightmost transformation \(S\) acts first, followed by \(R\). In \(SRx\), rotation \(R\) acts first, followed by scaling \(S\).
 
 ## 3. Detailed Step-by-Step Solution
 
-### Step 1: Calculate \(Sx\)
+### A. Compute \(RSx\)
 
+First apply the scaling:
 \[
-Sx=\begin{pmatrix}2&0\\0&1\end{pmatrix}
-\begin{pmatrix}1\\2\end{pmatrix}
+Sx=\begin{pmatrix}2&0\\0&1\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix}
 =\begin{pmatrix}2\\2\end{pmatrix}.
 \]
-
-### Step 2: Calculate \(RSx\)
-
-Now rotate the result:
+Then rotate:
 \[
 RSx=R\begin{pmatrix}2\\2\end{pmatrix}
-=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
-\begin{pmatrix}2\\2\end{pmatrix}
 =\begin{pmatrix}-2\\2\end{pmatrix}.
 \]
 
-### Step 3: Calculate \(Rx\)
+### B. Compute \(SRx\)
 
-Apply the rotation first:
+First rotate:
 \[
-Rx=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
-\begin{pmatrix}1\\2\end{pmatrix}
+Rx=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix}
 =\begin{pmatrix}-2\\1\end{pmatrix}.
 \]
-
-### Step 4: Calculate \(SRx\)
-
-Now stretch the horizontal coordinate:
+Then scale the horizontal coordinate by 2:
 \[
-SRx=\begin{pmatrix}2&0\\0&1\end{pmatrix}
-\begin{pmatrix}-2\\1\end{pmatrix}
+SRx=S\begin{pmatrix}-2\\1\end{pmatrix}
 =\begin{pmatrix}-4\\1\end{pmatrix}.
 \]
 
 ## 4. Verification and Consistency Checks
 
-The two outputs are different:
+The results differ:
 \[
-RSx=\begin{pmatrix}-2\\2\end{pmatrix},\qquad
-SRx=\begin{pmatrix}-4\\1\end{pmatrix}.
+RSx=\begin{pmatrix}-2\\2\end{pmatrix}
+\ne
+\begin{pmatrix}-4\\1\end{pmatrix}=SRx.
 \]
-This can also be checked by multiplying the transformation matrices:
-\[
-RS=\begin{pmatrix}0&-1\\2&0\end{pmatrix},\qquad
-SR=\begin{pmatrix}0&-2\\1&0\end{pmatrix}.
-\]
-Then \((RS)x=(-2,2)^T\) and \((SR)x=(-4,1)^T\), confirming the sequential calculations.
+Geometrically, \(R(x,y)^T=(-y,x)^T\), so the rotation swaps the roles of the horizontal and vertical coordinates (with a sign change). In \(RSx\), scaling the original horizontal coordinate first changes the value that becomes the vertical coordinate after rotation. In \(SRx\), rotation happens first, and \(S\) then doubles the new horizontal coordinate while leaving the vertical coordinate unchanged. These are different operations, so their results differ.
 
-Geometrically, stretching first changes \((1,2)\) to \((2,2)\), then rotating gives \((-2,2)\). Rotating first gives \((-2,1)\), and stretching its horizontal coordinate gives \((-4,1)\). The horizontal stretch acts along a fixed coordinate axis, so rotating before versus after stretching produces different outcomes.
-
-## 5. Final Answer
+## Final Answer
 
 \[
 \boxed{RSx=\begin{pmatrix}-2\\2\end{pmatrix}},\qquad
 \boxed{SRx=\begin{pmatrix}-4\\1\end{pmatrix}}.
 \]
-The results differ because matrix composition is order-dependent for these transformations.
+The transformations do not commute because the scaling is nonuniform.
