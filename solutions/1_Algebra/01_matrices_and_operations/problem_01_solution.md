@@ -7,69 +7,36 @@ Given
 A=\begin{pmatrix}2&-1&3\\0&4&5\end{pmatrix},\qquad
 B=\begin{pmatrix}1&0\\-2&3\\4&1\end{pmatrix}.
 \]
+Find the sizes of the matrices, identify the requested entries, and write the specified row and column as vectors.
 
-We must (1) state the sizes of \(A\) and \(B\), (2) identify \(a_{12},a_{23},b_{21},b_{32}\), and (3) write the second row of \(A\) and the first column of \(B\) as vectors.
+## 2. Theoretical Background and Concepts
 
-## 2. Theoretical Background
-
-The size (or dimension) of a matrix is written as \(m\times n\), where \(m\) is the number of rows and \(n\) is the number of columns. An entry \(a_{ij}\) is the element in row \(i\), column \(j\). A row vector is a single row; a column vector is a single column.
-
-The first index always identifies the row, and the second identifies the column. This convention is essential because reversing the indices generally selects a different entry.
+The size of a matrix is written as number of rows \(\times\) number of columns. The entry \(a_{ij}\) is in row \(i\), column \(j\). A row vector is written horizontally, while a column vector is written vertically.
 
 ## 3. Detailed Step-by-Step Solution
 
-### Step 1: Determine the matrix sizes
-
-Matrix \(A\) has two horizontal rows and three vertical columns. Therefore,
-\[
-\operatorname{size}(A)=2\times3.
-\]
-Matrix \(B\) has three rows and two columns. Therefore,
-\[
-\operatorname{size}(B)=3\times2.
-\]
-
-### Step 2: Read the requested entries
-
-For \(a_{12}\), select row 1, column 2 of \(A\). The first row is \((2,-1,3)\), so \(a_{12}=-1\).
-
-For \(a_{23}\), select row 2, column 3. The second row is \((0,4,5)\), so \(a_{23}=5\).
-
-For \(b_{21}\), select row 2, column 1 of \(B\). This gives \(b_{21}=-2\).
-
-For \(b_{32}\), select row 3, column 2. This gives \(b_{32}=1\).
-
-### Step 3: Write the requested row and column as vectors
-
-The second row of \(A\) is
-\[
-\begin{pmatrix}0&4&5\end{pmatrix}.
-\]
-The first column of \(B\) is
+1. Matrix \(A\) has 2 rows and 3 columns, so \(A\) is \(2\times3\).
+2. Matrix \(B\) has 3 rows and 2 columns, so \(B\) is \(3\times2\).
+3. Reading row first and column second:
+   - \(a_{12}=-1\),
+   - \(a_{23}=5\),
+   - \(b_{21}=-2\),
+   - \(b_{32}=1\).
+4. The second row of \(A\) is the row vector \((0,4,5)\).
+5. The first column of \(B\) is the column vector
 \[
 \begin{pmatrix}1\\-2\\4\end{pmatrix}.
 \]
 
 ## 4. Verification and Consistency Checks
 
-The listed entries can be checked directly against their row-column positions:
-- Row 1, column 2 of \(A\) is \(-1\).
-- Row 2, column 3 of \(A\) is \(5\).
-- Row 2, column 1 of \(B\) is \(-2\).
-- Row 3, column 2 of \(B\) is \(1\).
+The indices match the row and column positions in the displayed matrices. The number of entries in the second row of \(A\) is 3, matching its 3 columns; the first column of \(B\) has 3 entries, matching its 3 rows.
 
-The extracted second row of \(A\) contains three entries, consistent with the three columns of \(A\). The extracted first column of \(B\) contains three entries, consistent with the three rows of \(B\).
-
-## 5. Final Answer
+## Final Answer
 
 \[
-\boxed{\operatorname{size}(A)=2\times3,\qquad
-\operatorname{size}(B)=3\times2}
+\boxed{\operatorname{size}(A)=2\times3,\quad \operatorname{size}(B)=3\times2}
 \]
 \[
-\boxed{a_{12}=-1,\quad a_{23}=5,\quad b_{21}=-2,\quad b_{32}=1}
-\]
-\[
-\boxed{\text{Second row of }A=(0,4,5),\qquad
-\text{first column of }B=\begin{pmatrix}1\\-2\\4\end{pmatrix}}
+\boxed{a_{12}=-1,\ a_{23}=5,\ b_{21}=-2,\ b_{32}=1}
 \]
