@@ -1,207 +1,90 @@
-Exercise 10. Columns of a Matrix Product
-Given:
+# Exercise 10 — Columns of a Matrix Product
 
-A
-=
-(
-1
-2
-0
-0
-1
-1
-)
-,
-B
-=
-(
-1
-2
-−
-1
-0
-3
-1
-)
-The columns of 
-B
- are:
+## 1. Problem Statement
 
-b
-1
-=
-(
-1
-−
-1
-3
-)
-,
-b
-2
-=
-(
-2
-0
-1
-)
-1. Calculate 
-A
-b
-1
+Given
+\[
+A=\begin{pmatrix}1&2&0\\0&1&1\end{pmatrix},\qquad
+B=\begin{pmatrix}1&2\\-1&0\\3&1\end{pmatrix},
+\]
+let \(b_1,b_2\) be the columns of \(B\). Compute \(Ab_1\), \(Ab_2\), and \(AB\). Explain why the columns of \(AB\) are precisely \(Ab_1\) and \(Ab_2\).
 
-A
-b
-1
-=
-(
-1
-2
-0
-0
-1
-1
-)
-(
-1
-−
-1
-3
-)
-=
-(
-1
-−
-2
-+
-0
-−
-1
-+
-3
-)
-A
-b
-1
-=
-(
-−
-1
-2
-)
-Calculate 
-A
-b
-2
+## 2. Theoretical Background
 
-A
-b
-2
-=
-(
-1
-2
-0
-0
-1
-1
-)
-(
-2
-0
-1
-)
-=
-(
-2
-1
-)
-A
-b
-2
-=
-(
-2
-1
-)
-2. Calculate 
-A
-B
+If \(B\) has columns \(b_1,\ldots,b_k\), matrix multiplication acts on each column:
+\[
+AB=A\begin{pmatrix}b_1&\cdots&b_k\end{pmatrix}
+=\begin{pmatrix}Ab_1&\cdots&Ab_k\end{pmatrix}.
+\]
+This follows from the definition of matrix multiplication: the \(j\)-th column of \(AB\) is obtained by multiplying \(A\) by the \(j\)-th column of \(B\).
 
-A
-B
-=
-(
-1
-2
-0
-0
-1
-1
-)
-(
-1
-2
-−
-1
-0
-3
-1
-)
-A
-B
-=
-(
-−
-1
-2
-2
-1
-)
-3. Compare the results
+## 3. Detailed Step-by-Step Solution
 
-The first column of 
-A
-B
- is:
+### Step 1: Identify the columns of \(B\)
 
-(
-−
-1
-2
-)
-=
-A
-b
-1
-The second column of 
-A
-B
- is:
+\[
+b_1=\begin{pmatrix}1\\-1\\3\end{pmatrix},\qquad
+b_2=\begin{pmatrix}2\\0\\1\end{pmatrix}.
+\]
 
-(
-2
-1
-)
-=
-A
-b
-2
-Therefore:
+### Step 2: Calculate \(Ab_1\)
 
-A
-B
+\[
+Ab_1=
+\begin{pmatrix}1&2&0\\0&1&1\end{pmatrix}
+\begin{pmatrix}1\\-1\\3\end{pmatrix}
 =
-(
-∣
-∣
-A
-b
-1
-A
-b
-2
-∣
-∣
-)
-Explanation: Matrix multiplication can be understood column by column. Each column of the product is obtained by multiplying the first matrix by the corresponding column of the second matrix.
+\begin{pmatrix}
+1(1)+2(-1)+0(3)\\
+0(1)+1(-1)+1(3)
+\end{pmatrix}
+=
+\begin{pmatrix}-1\\2\end{pmatrix}.
+\]
+
+### Step 3: Calculate \(Ab_2\)
+
+\[
+Ab_2=
+\begin{pmatrix}1&2&0\\0&1&1\end{pmatrix}
+\begin{pmatrix}2\\0\\1\end{pmatrix}
+=
+\begin{pmatrix}
+1(2)+2(0)+0(1)\\
+0(2)+1(0)+1(1)
+\end{pmatrix}
+=
+\begin{pmatrix}2\\1\end{pmatrix}.
+\]
+
+### Step 4: Assemble the product
+
+The columns of \(AB\) are the two vectors just calculated:
+\[
+AB=\begin{pmatrix}-1&2\\2&1\end{pmatrix}.
+\]
+
+## 4. Verification and Consistency Checks
+
+Compute the product directly by row-column multiplication:
+\[
+AB=
+\begin{pmatrix}
+1(1)+2(-1)+0(3)&1(2)+2(0)+0(1)\\
+0(1)+1(-1)+1(3)&0(2)+1(0)+1(1)
+\end{pmatrix}
+=
+\begin{pmatrix}-1&2\\2&1\end{pmatrix}.
+\]
+This agrees with the matrix assembled from \(Ab_1\) and \(Ab_2\). The dimensions are also consistent: a \(2\times3\) matrix times a \(3\times2\) matrix gives a \(2\times2\) matrix with two columns.
+
+## 5. Final Answer
+
+\[
+\boxed{Ab_1=\begin{pmatrix}-1\\2\end{pmatrix}},\qquad
+\boxed{Ab_2=\begin{pmatrix}2\\1\end{pmatrix}}
+\]
+\[
+\boxed{AB=\begin{pmatrix}-1&2\\2&1\end{pmatrix}
+=\begin{pmatrix}Ab_1&Ab_2\end{pmatrix}.}
+\]
