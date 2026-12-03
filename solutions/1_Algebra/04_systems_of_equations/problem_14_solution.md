@@ -1,278 +1,31 @@
-# Exercise 14. A Small Change in the Right-Hand Side
+# Exercise 14 — A Small Change in the Right-Hand Side
 
 ## 1. Problem Statement
+Compare the systems
+$$\begin{cases}x+y=2,\\2x-y=1,\\3x=3\end{cases}
+\qquad\text{and}\qquad
+\begin{cases}x+y=2,\\2x-y=1,\\3x=3.1.\end{cases}$$
+Check the consistency of each system and explain why a small change in one number can change the type of the system.
 
-Compare the two systems:
-
-\[
-\begin{cases}
-x+y=2,\\
-2x-y=1,\\
-3x=3
-\end{cases}
-\]
-
-and
-
-\[
-\begin{cases}
-x+y=2,\\
-2x-y=1,\\
-3x=3.1.
-\end{cases}
-\]
-
-Determine whether each system is consistent and explain why a small change in one right-hand-side value can change the type of the system.
-
-## 2. Theoretical Background
-
-A system is consistent if at least one pair of values satisfies every equation.
-
-When equations are combined through elimination, a row of the form
-
-\[
-[0\quad 0\mid c]
-\]
-
-with \(c\ne0\) indicates inconsistency.
-
-Even a small change in a constant can turn an equation that agrees with the others into one that contradicts them.
+## 2. Method and Key Formula
+First solve the first two equations. Then test whether the resulting values satisfy the third equation. A system is consistent only if one pair $(x,y)$ satisfies every equation.
 
 ## 3. Detailed Step-by-Step Solution
+From the first two equations,
+$$x+y=2,\qquad 2x-y=1.$$
+Add them:
+$$3x=3\quad\Longrightarrow\quad x=1.$$
+Then $y=2-1=1$.
 
-**Step 1: Solve the first two equations.**
+**First system:** The third equation is $3x=3$, which is satisfied by $x=1$. Therefore the first system is consistent and has the unique solution $(1,1)$.
 
-Both systems share
-
-\[
-\begin{cases}
-x+y=2,\\
-2x-y=1.
-\end{cases}
-\]
-
-Add the equations:
-
-\[
-(x+y)+(2x-y)=2+1.
-\]
-
-The \(y\)-terms cancel:
-
-\[
-3x=3.
-\]
-
-Therefore,
-
-\[
-x=1.
-\]
-
-Substitute \(x=1\) into the first equation:
-
-\[
-1+y=2,
-\]
-
-so
-
-\[
-y=1.
-\]
-
-The first two equations require the unique point
-
-\[
-(x,y)=(1,1).
-\]
-
-**Step 2: Check the third equation in the first system.**
-
-The third equation is
-
-\[
-3x=3.
-\]
-
-Substitute \(x=1\):
-
-\[
-3(1)=3.
-\]
-
-This is true. Therefore, the solution satisfies all three equations.
-
-The first system is consistent and has exactly one solution.
-
-**Step 3: Check the third equation in the second system.**
-
-The third equation is now
-
-\[
-3x=3.1.
-\]
-
-Substitute \(x=1\):
-
-\[
-3(1)=3.1,
-\]
-
-which means
-
-\[
-3=3.1.
-\]
-
-This is false. The first two equations force \(x=1\), while the third equation requires
-
-\[
-x=\frac{3.1}{3}=\frac{31}{30},
-\]
-
-which is different from \(1\).
-
-Therefore, the second system has no solution.
-
-**Step 4: Show the contradiction through elimination.**
-
-For the first system, the augmented matrix is
-
-\[
-\left[
-\begin{array}{cc|c}
-1&1&2\\
-2&-1&1\\
-3&0&3
-\end{array}
-\right].
-\]
-
-Apply
-
-\[
-R_2\leftarrow R_2-2R_1,
-\qquad
-R_3\leftarrow R_3-3R_1.
-\]
-
-This gives
-
-\[
-\left[
-\begin{array}{cc|c}
-1&1&2\\
-0&-3&-3\\
-0&-3&-3
-\end{array}
-\right].
-\]
-
-Now apply
-
-\[
-R_3\leftarrow R_3-R_2.
-\]
-
-The result is
-
-\[
-\left[
-\begin{array}{cc|c}
-1&1&2\\
-0&-3&-3\\
-0&0&0
-\end{array}
-\right].
-\]
-
-The last row is consistent.
-
-For the second system, only the last right-hand-side entry changes:
-
-\[
-\left[
-\begin{array}{cc|c}
-1&1&2\\
-2&-1&1\\
-3&0&3.1
-\end{array}
-\right].
-\]
-
-Apply the same row operations:
-
-\[
-\left[
-\begin{array}{cc|c}
-1&1&2\\
-0&-3&-3\\
-0&-3&-2.9
-\end{array}
-\right].
-\]
-
-Then
-
-\[
-R_3\leftarrow R_3-R_2
-\]
-
-gives
-
-\[
-\left[
-\begin{array}{cc|c}
-1&1&2\\
-0&-3&-3\\
-0&0&0.1
-\end{array}
-\right].
-\]
-
-The last row represents
-
-\[
-0=0.1,
-\]
-
-which is impossible.
+**Second system:** The third equation is $3x=3.1$. But the first two equations force $x=1$, so they force $3x=3$, not $3.1$. The second system is inconsistent.
 
 ## 4. Verification and Consistency Checks
+For $(1,1)$, the first two equations give $1+1=2$ and $2(1)-1=1$. The third equation of the first system gives $3(1)=3$. In the second system it would require $3=3.1$, a contradiction.
 
-For the first system, the point \((1,1)\) gives
-
-\[
-1+1=2,\qquad 2(1)-1=1,\qquad 3(1)=3.
-\]
-
-All equations hold.
-
-For the second system, the first two equations still force \((1,1)\), but this point gives \(3x=3\), not \(3.1\). No other point can satisfy the first two equations, because they already have a unique solution.
-
-The contradiction \(0=0.1\) in the final row confirms this conclusion independently.
+The third equation of the first system is exactly the sum of the first two. Changing its right-hand side from $3$ to $3.1$ breaks that dependency and makes the equations incompatible.
 
 ## 5. Final Answer
-
-**First system:**
-
-\[
-\boxed{(x,y)=(1,1)}
-\]
-
-It is consistent and has exactly one solution.
-
-**Second system:**
-
-\[
-\boxed{\text{No solution}}
-\]
-
-It is inconsistent because elimination produces
-
-\[
-\boxed{0=0.1}.
-\]
-
-Changing the right-hand side from \(3\) to \(3.1\) makes the third equation incompatible with the unique solution required by the first two equations.
+- First system: $\boxed{(x,y)=(1,1)}$ — one solution.
+- Second system: $\boxed{\text{no solution}}$ — inconsistent.
