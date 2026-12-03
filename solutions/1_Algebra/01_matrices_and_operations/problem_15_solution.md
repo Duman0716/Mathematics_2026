@@ -8,98 +8,104 @@ A=\begin{pmatrix}1&2&0\\0&1&1\end{pmatrix},\quad
 B=\begin{pmatrix}1&0\\2&1\\-1&3\end{pmatrix},\quad
 C=\begin{pmatrix}2&1\\0&-1\end{pmatrix},
 \]
-compute \((AB)C\) and \(A(BC)\). Compare the results and the number of intermediate operations. Explain associativity in this example.
+compute \((AB)C\) and \(A(BC)\), compare them, and explain associativity.
 
-## 2. Theoretical Background
+## 2. Theoretical Background and Concepts
 
-Matrix multiplication is associative:
-\[
-(AB)C=A(BC)
-\]
-whenever all products are defined. Associativity means that changing the grouping does not change the final result; it does not mean that the order of the factors can be rearranged.
-
-Here the dimensions are \(A:2\times3\), \(B:3\times2\), and \(C:2\times2\). Both groupings are defined:
-- \(AB\) is \(2\times2\), so \((AB)C\) is defined;
-- \(BC\) is \(3\times2\), so \(A(BC)\) is defined.
+Matrix multiplication is associative: \((AB)C=A(BC)\) whenever the products are defined. Associativity allows the grouping of factors to change without changing their order or the final result. Different groupings can involve different intermediate calculations and therefore different computational costs. In this example, standard matrix multiplication requires \(mnp\) scalar multiplications to multiply an \(m\times n\) matrix by an \(n\times p\) matrix.
 
 ## 3. Detailed Step-by-Step Solution
 
-### Step 1: Calculate \(AB\)
+### A. Calculate \((AB)C\)
 
+First,
 \[
-AB=
-\begin{pmatrix}
+AB=\begin{pmatrix}
 1(1)+2(2)+0(-1)&1(0)+2(1)+0(3)\\
 0(1)+1(2)+1(-1)&0(0)+1(1)+1(3)
 \end{pmatrix}
-=
-\begin{pmatrix}5&2\\1&4\end{pmatrix}.
+=\begin{pmatrix}5&2\\1&4\end{pmatrix}.
 \]
-
-### Step 2: Calculate \((AB)C\)
-
+Then calculate each entry of \((AB)C\) as a row-column dot product:
+\[
+\begin{aligned}
+((AB)C)_{11}&=5\cdot2+2\cdot0=10,\\
+((AB)C)_{12}&=5\cdot1+2\cdot(-1)=3,\\
+((AB)C)_{21}&=1\cdot2+4\cdot0=2,\\
+((AB)C)_{22}&=1\cdot1+4\cdot(-1)=-3.
+\end{aligned}
+\]
+Therefore,
 \[
 (AB)C=
 \begin{pmatrix}5&2\\1&4\end{pmatrix}
 \begin{pmatrix}2&1\\0&-1\end{pmatrix}
-=
-\begin{pmatrix}
-5(2)+2(0)&5(1)+2(-1)\\
-1(2)+4(0)&1(1)+4(-1)
-\end{pmatrix}
-=
-\begin{pmatrix}10&3\\2&-3\end{pmatrix}.
+=\boxed{\begin{pmatrix}10&3\\2&-3\end{pmatrix}}.
 \]
 
-### Step 3: Calculate \(BC\)
+### B. Calculate \(A(BC)\)
 
+First,
 \[
 BC=
 \begin{pmatrix}1&0\\2&1\\-1&3\end{pmatrix}
-\begin{pmatrix}2&1\\0&-1\end{pmatrix}
-=
-\begin{pmatrix}
-2&1\\
-4&1\\
--2&-4
-\end{pmatrix}.
+\begin{pmatrix}2&1\\0&-1\end{pmatrix}.
 \]
-For example, the third row is
+Calculate its six entries:
 \[
-((-1)(2)+3(0),\;(-1)(1)+3(-1))=(-2,-4).
+\begin{aligned}
+(BC)_{11}&=1\cdot2+0\cdot0=2, &
+(BC)_{12}&=1\cdot1+0\cdot(-1)=1,\\
+(BC)_{21}&=2\cdot2+1\cdot0=4, &
+(BC)_{22}&=2\cdot1+1\cdot(-1)=1,\\
+(BC)_{31}&=(-1)\cdot2+3\cdot0=-2, &
+(BC)_{32}&=(-1)\cdot1+3\cdot(-1)=-4.
+\end{aligned}
 \]
-
-### Step 4: Calculate \(A(BC)\)
-
+Thus,
+\[
+BC=\begin{pmatrix}2&1\\4&1\\-2&-4\end{pmatrix}.
+\]
+Then,
+\[
+A(BC)=
+\begin{pmatrix}1&2&0\\0&1&1\end{pmatrix}
+\begin{pmatrix}2&1\\4&1\\-2&-4\end{pmatrix}.
+\]
+Again, calculate each entry by taking a row of \(A\) dotted with a column of \(BC\):
+\[
+\begin{aligned}
+(A(BC))_{11}&=1\cdot2+2\cdot4+0\cdot(-2)=10,\\
+(A(BC))_{12}&=1\cdot1+2\cdot1+0\cdot(-4)=3,\\
+(A(BC))_{21}&=0\cdot2+1\cdot4+1\cdot(-2)=2,\\
+(A(BC))_{22}&=0\cdot1+1\cdot1+1\cdot(-4)=-3.
+\end{aligned}
+\]
+Therefore,
 \[
 A(BC)=
 \begin{pmatrix}1&2&0\\0&1&1\end{pmatrix}
 \begin{pmatrix}2&1\\4&1\\-2&-4\end{pmatrix}
-\]
-\[
-=
-\begin{pmatrix}
-1(2)+2(4)+0(-2)&1(1)+2(1)+0(-4)\\
-0(2)+1(4)+1(-2)&0(1)+1(1)+1(-4)
-\end{pmatrix}
-=
-\begin{pmatrix}10&3\\2&-3\end{pmatrix}.
+=\boxed{\begin{pmatrix}10&3\\2&-3\end{pmatrix}}.
 \]
 
 ## 4. Verification and Consistency Checks
 
-Both paths produce
+Both paths give the same \(2\times2\) matrix:
 \[
-(AB)C=\begin{pmatrix}10&3\\2&-3\end{pmatrix}
-=A(BC).
+(AB)C=A(BC)=\begin{pmatrix}10&3\\2&-3\end{pmatrix}.
 \]
-This verifies associativity for the given matrices.
+The intermediate dimensions are valid: \(AB\) is \(2\times2\), \((AB)C\) is \(2\times2\); \(BC\) is \(3\times2\), and \(A(BC)\) is also \(2\times2\). Associativity allows the grouping to change, not the order of the factors.
 
-Each path requires two matrix multiplications: first one intermediate product, then multiplication by the remaining matrix. The number of matrix-product stages is therefore the same here. The number of scalar arithmetic operations can differ in other dimension configurations, which is why choosing a grouping can matter computationally even though the mathematical result is unchanged.
+For the usual row-by-column algorithm, multiplying an \(m\times n\) matrix by an \(n\times p\) matrix takes \(mnp\) scalar multiplications. Therefore:
 
-## 5. Final Answer
+- **First path, \((AB)C\):** \(A_{2\times3}B_{3\times2}\) takes \(2\cdot3\cdot2=12\) scalar multiplications. The resulting \(2\times2\) matrix times \(C_{2\times2}\) takes \(2\cdot2\cdot2=8\). **Total: \(12+8=20\).**
+- **Second path, \(A(BC)\):** \(B_{3\times2}C_{2\times2}\) takes \(3\cdot2\cdot2=12\) scalar multiplications. Then \(A_{2\times3}\) times the resulting \(3\times2\) matrix takes \(2\cdot3\cdot2=12\). **Total: \(12+12=24\).**
+
+Thus, both groupings give the same answer, but \((AB)C\) is more efficient for these dimensions: it uses 20 rather than 24 scalar multiplications. This comparison counts scalar multiplications only; scalar additions are not included.
+
+## Final Answer
 
 \[
-\boxed{(AB)C=A(BC)=\begin{pmatrix}10&3\\2&-3\end{pmatrix}.}
+\boxed{(AB)C=A(BC)=\begin{pmatrix}10&3\\2&-3\end{pmatrix}}.
 \]
-Associativity allows the grouping of compatible matrix products to change without changing the result. It does not allow the factors themselves to be reordered.
