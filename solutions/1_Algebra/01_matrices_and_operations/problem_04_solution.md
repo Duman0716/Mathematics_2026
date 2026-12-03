@@ -1,34 +1,51 @@
-# Exercise 3 — When Can Matrices Be Multiplied?
+# Exercise 4 — Matrix Multiplication and Noncommutativity
 
 ## 1. Problem Statement
 
-The matrix sizes are
+Given
 \[
-A_{2\times3},\quad B_{3\times4},\quad C_{4\times2},\quad D_{2\times2}.
+A=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
+B=\begin{pmatrix}2&0\\3&1\end{pmatrix},
 \]
-Determine whether each of \(AB, BA, BC, CB, AC, CA, AD, DA\) is defined and give the result size when it is defined.
+compute \(AB\) and \(BA\), and determine whether they are equal.
 
 ## 2. Theoretical Background and Concepts
 
-If \(X\) is \(m\times n\) and \(Y\) is \(p\times q\), the product \(XY\) is defined exactly when \(n=p\), meaning the number of columns of the first factor equals the number of rows of the second. The product then has size \(m\times q\). Order matters.
+For matrix multiplication, each entry is the dot product of a row of the first matrix and a column of the second. Matrix multiplication is generally not commutative: changing the order of the factors can change the result.
 
 ## 3. Detailed Step-by-Step Solution
 
-| Product | Dimension check | Defined? | Result size |
-|---|---|---|---|
-| \(AB\) | \((2\times3)(3\times4)\): inner dimensions \(3=3\) | Yes | \(2\times4\) |
-| \(BA\) | \((3\times4)(2\times3)\): \(4\ne2\) | No | — |
-| \(BC\) | \((3\times4)(4\times2)\): inner dimensions \(4=4\) | Yes | \(3\times2\) |
-| \(CB\) | \((4\times2)(3\times4)\): \(2\ne3\) | No | — |
-| \(AC\) | \((2\times3)(4\times2)\): \(3\ne4\) | No | — |
-| \(CA\) | \((4\times2)(2\times3)\): inner dimensions \(2=2\) | Yes | \(4\times3\) |
-| \(AD\) | \((2\times3)(2\times2)\): \(3\ne2\) | No | — |
-| \(DA\) | \((2\times2)(2\times3)\): inner dimensions \(2=2\) | Yes | \(2\times3\) |
+### A. Compute \(AB\)
+
+\[
+AB=\begin{pmatrix}
+1(2)+2(3)&1(0)+2(1)\\
+0(2)+1(3)&0(0)+1(1)
+\end{pmatrix}
+=\boxed{\begin{pmatrix}8&2\\3&1\end{pmatrix}}.
+\]
+
+### B. Compute \(BA\)
+
+\[
+BA=\begin{pmatrix}
+2(1)+0(0)&2(2)+0(1)\\
+3(1)+1(0)&3(2)+1(1)
+\end{pmatrix}
+=\boxed{\begin{pmatrix}2&4\\3&7\end{pmatrix}}.
+\]
+
+The two matrices are different, for example their upper-left entries are 8 and 2.
 
 ## 4. Verification and Consistency Checks
 
-For each defined product, the shared inner dimension disappears and the outer dimensions determine the answer size. For example, \(CA\) has outer dimensions 4 and 3, so its result is \(4\times3\). The reverse product \(AC\) is not defined because its inner dimensions do not match.
+Both products are defined and have size \(2\times2\). Recomputing the row-by-column products gives the same entries above. Since at least one corresponding entry differs, \(AB\ne BA\).
 
 ## Final Answer
 
-Defined: \(AB\) (\(2\times4\)), \(BC\) (\(3\times2\)), \(CA\) (\(4\times3\)), and \(DA\) (\(2\times3\)). The other four products are undefined.
+\[
+\boxed{AB=\begin{pmatrix}8&2\\3&1\end{pmatrix}},\qquad
+\boxed{BA=\begin{pmatrix}2&4\\3&7\end{pmatrix}},\qquad
+\boxed{AB\ne BA}.
+\]
+Noncommutativity means that the order of matrix factors generally matters.
