@@ -1,169 +1,30 @@
-# Exercise 5. Row Echelon Form and Number of Solutions
+# Exercise 5 — Row Echelon Form and Number of Solutions
 
 ## 1. Problem Statement
-
 For the augmented matrix
+$$\left[\begin{array}{ccc|c}1&2&-1&3\\0&1&2&1\\0&0&0&0\end{array}\right]$$
+determine the number of solutions and write them in parametric form. Explain how you know how many variables may be chosen freely.
 
-\[
-\left[
-\begin{array}{ccc|c}
-1&2&-1&3\\
-0&1&2&1\\
-0&0&0&0
-\end{array}
-\right],
-\]
-
-determine the number of solutions and write them in parametric form. Explain how many variables may be chosen freely.
-
-## 2. Theoretical Background
-
-In row echelon form:
-
-- A pivot column corresponds to a leading variable.
-- A variable whose column has no pivot is free.
-- A row containing only zeros represents no additional condition.
-- A contradictory row would have zero coefficients and a nonzero right-hand side.
-
-If the system is consistent, the number of free variables equals the number of variables minus the number of pivot columns.
+## 2. Method and Key Formula
+A pivot column identifies a leading variable. A non-pivot column identifies a free variable. A row $[0\ 0\ 0\mid c]$ with $c\ne0$ would indicate inconsistency; no such row appears here.
 
 ## 3. Detailed Step-by-Step Solution
-
-**Step 1: Translate the rows into equations.**
-
-The first row gives
-
-\[
-x+2y-z=3.
-\]
-
-The second row gives
-
-\[
-y+2z=1.
-\]
-
-The third row gives
-
-\[
-0=0.
-\]
-
-The third row is always true and adds no restriction.
-
-**Step 2: Identify pivot and free variables.**
-
-There are three variables: \(x,y,z\).
-
-The first row has a pivot in the \(x\)-column. The second row has a pivot in the \(y\)-column. There is no pivot in the \(z\)-column.
-
-Therefore:
-
-- \(x\) is a pivot variable.
-- \(y\) is a pivot variable.
-- \(z\) is a free variable.
-
-There are
-
-\[
-3-2=1
-\]
-
-free variables.
-
-**Step 3: Choose a parameter.**
-
-Let
-
-\[
-z=t,\qquad t\in\mathbb R.
-\]
+The matrix represents
+$$\begin{cases}x+2y-z=3,\\y+2z=1.\end{cases}$$
+The pivot columns are columns 1 and 2, so $x$ and $y$ are leading variables. Column 3 has no pivot, so $z$ is free. Set $z=t$.
 
 From the second equation,
-
-\[
-y+2z=1.
-\]
-
-Substitute \(z=t\):
-
-\[
-y+2t=1,
-\]
-
-so
-
-\[
-y=1-2t.
-\]
-
-**Step 4: Find \(x\).**
-
-The first equation is
-
-\[
-x+2y-z=3.
-\]
-
-Substitute \(y=1-2t\) and \(z=t\):
-
-\[
-x+2(1-2t)-t=3.
-\]
-
-Expand:
-
-\[
-x+2-4t-t=3.
-\]
-
-Thus,
-
-\[
-x-5t=1,
-\]
-
-and therefore
-
-\[
-x=1+5t.
-\]
-
-The complete parametric solution is
-
-\[
-\boxed{
-x=1+5t,\quad y=1-2t,\quad z=t,
-\quad t\in\mathbb R.
-}
-\]
+$$y+2t=1\quad\Longrightarrow\quad y=1-2t.$$
+Substitute into the first:
+$$x+2(1-2t)-t=3,$$
+$$x+2-5t=3\quad\Longrightarrow\quad x=1+5t.$$
+Therefore the solution set is parameterized by $t$.
 
 ## 4. Verification and Consistency Checks
-
-Substitute the parametric expressions into the first equation:
-
-\[
-(1+5t)+2(1-2t)-t
-=1+5t+2-4t-t
-=3.
-\]
-
-Substitute into the second equation:
-
-\[
-(1-2t)+2t=1.
-\]
-
-The third row is \(0=0\), which is automatically satisfied.
-
-Thus, every real value of \(t\) produces a solution.
+Substitute $x=1+5t$, $y=1-2t$, $z=t$:
+$$x+2y-z=1+5t+2-4t-t=3,$$
+$$y+2z=1-2t+2t=1.$$
+Both equations hold for every real $t$. There is one free variable, so there are infinitely many solutions.
 
 ## 5. Final Answer
-
-\[
-\boxed{
-(x,y,z)=(1+5t,1-2t,t),\qquad t\in\mathbb R
-}
-\]
-
-There are infinitely many solutions because the system is consistent and has one free variable, \(z\).
+$$\boxed{(x,y,z)=(1+5t,1-2t,t),\quad t\in\mathbb R.}$$
