@@ -1,186 +1,89 @@
-Exercise 8. Row Operations and Their Reversibility
-Given:
+# Exercise 8 — Row Operations and Their Reversibility
 
-A
-=
-(
-1
-2
-−
-1
-2
-4
-1
-−
-1
-1
-3
-)
-Step 1: 
-R
-2
-←
-R
-2
-−
-2
-R
-1
+## 1. Problem Statement
 
-R
-2
-=
-(
-2
-,
-4
-,
-1
-)
-−
-2
-(
-1
-,
-2
-,
-−
-1
-)
-R
-2
-=
-(
-0
-,
-0
-,
-3
-)
-The resulting matrix is:
+For
+\[
+A=\begin{pmatrix}1&2&-1\\2&4&1\\-1&1&3\end{pmatrix},
+\]
+perform in order:
+1. \(R_2\leftarrow R_2-2R_1\),
+2. \(R_3\leftarrow R_3+R_1\),
+3. interchange \(R_2\) and \(R_3\).
 
-(
-1
-2
-−
-1
-0
-0
-3
-−
-1
-1
-3
-)
-Reverse operation:
+Write the matrix after each operation and state an operation that reverses each one.
 
-R
-2
-←
-R
-2
-+
-2
-R
-1
-Step 2: 
-R
-3
-←
-R
-3
-+
-R
-1
+## 2. Theoretical Background
 
-R
-3
-=
-(
-−
-1
-,
-1
-,
-3
-)
-+
-(
-1
-,
-2
-,
-−
-1
-)
-R
-3
-=
-(
-0
-,
-3
-,
-2
-)
-The resulting matrix is:
+An elementary row operation changes rows in one of three ways: (i) interchange two rows, (ii) multiply a row by a nonzero scalar, or (iii) add a multiple of one row to another row. Each is reversible:
+- a row interchange is reversed by the same interchange;
+- adding \(k\) times one row to another is reversed by adding \(-k\) times that row;
+- multiplying by \(k\ne0\) is reversed by multiplying by \(1/k\).
 
-(
-1
-2
-−
-1
-0
-0
-3
-0
-3
-2
-)
-Reverse operation:
+The reversibility matters in Gaussian elimination because these operations preserve the solution set of a linear system when applied to its augmented matrix.
 
-R
-3
-←
-R
-3
-−
-R
-1
-Step 3: Interchange 
-R
-2
- and 
-R
-3
+## 3. Detailed Step-by-Step Solution
 
-The resulting matrix is:
+### Step 1: Apply \(R_2\leftarrow R_2-2R_1\)
 
-(
-1
-2
-−
-1
-0
-3
-2
-0
-0
-3
-)
-Reverse operation:
+The original rows are \(R_1=(1,2,-1)\) and \(R_2=(2,4,1)\). First calculate
+\[
+2R_1=(2,4,-2).
+\]
+Then
+\[
+R_2-2R_1=(2,4,1)-(2,4,-2)=(0,0,3).
+\]
+The other rows remain unchanged:
+\[
+A_1=\begin{pmatrix}1&2&-1\\0&0&3\\-1&1&3\end{pmatrix}.
+\]
+The inverse operation is \(R_2\leftarrow R_2+2R_1\).
 
-Interchange 
-R
-2
- and 
-R
-3
- again.
+### Step 2: Apply \(R_3\leftarrow R_3+R_1\)
 
-Explanation: Elementary row operations are reversible. The three types of operations are:
+Use the current \(R_1=(1,2,-1)\) and \(R_3=(-1,1,3)\):
+\[
+R_3+R_1=(-1,1,3)+(1,2,-1)=(0,3,2).
+\]
+Thus
+\[
+A_2=\begin{pmatrix}1&2&-1\\0&0&3\\0&3&2\end{pmatrix}.
+\]
+The inverse operation is \(R_3\leftarrow R_3-R_1\).
 
-Swapping two rows.
-Multiplying a row by a nonzero scalar.
-Adding a multiple of one row to another row.
-Each operation has an inverse that restores the original matrix.
+### Step 3: Interchange \(R_2\) and \(R_3\)
+
+Swap the second and third rows of \(A_2\):
+\[
+A_3=\begin{pmatrix}1&2&-1\\0&3&2\\0&0&3\end{pmatrix}.
+\]
+The inverse operation is to interchange \(R_2\) and \(R_3\) again.
+
+## 4. Verification and Consistency Checks
+
+Reverse the final sequence:
+1. Swap rows 2 and 3 of \(A_3\), recovering \(A_2\).
+2. Apply \(R_3\leftarrow R_3-R_1\), recovering \(A_1\).
+3. Apply \(R_2\leftarrow R_2+2R_1\), recovering the original \(A\).
+
+The calculations also check directly: \(R_2-2R_1=(0,0,3)\) and \(R_3+R_1=(0,3,2)\). Each row operation affects only the specified row(s).
+
+## 5. Final Answer
+
+\[
+\boxed{A_1=\begin{pmatrix}1&2&-1\\0&0&3\\-1&1&3\end{pmatrix}}
+\]
+\[
+\boxed{A_2=\begin{pmatrix}1&2&-1\\0&0&3\\0&3&2\end{pmatrix}}
+\]
+\[
+\boxed{A_3=\begin{pmatrix}1&2&-1\\0&3&2\\0&0&3\end{pmatrix}}
+\]
+
+The reversing operations, in the same order as the original operations, are:
+\[
+\boxed{R_2\leftarrow R_2+2R_1;\quad
+R_3\leftarrow R_3-R_1;\quad
+\text{swap }R_2\text{ and }R_3.}
+\]
